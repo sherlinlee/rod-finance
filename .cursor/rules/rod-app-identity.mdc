@@ -1,0 +1,40 @@
+---
+description: Keep Rod's finance app visually and functionally separate from Belle's app and rod-todos
+alwaysApply: true
+---
+
+# Rod's finance app — do not mix in Belle or rod-todos
+
+This repo is **rod-finance**, Rod's finance to-do app. **rod-todos** is the general app; Belle has her own separate app.
+
+## In-app UI (pages, components, CSS)
+
+Always use **Rod's** look:
+- Light ocean-blue background (`#eaf4fc`), navy accent (`#1a3352`), sponge yellow / Johnny Bravo orange accents
+- `section-sky`, `paper-slip`, `RodAvatar`, emoji icons, Bangers + Nunito
+- Rod finance copy ("rod's finance desk", "you got this, rod", etc.)
+
+**Never** bring Belle's in-app styling here:
+- Dark gray weather strips (`#383838`, `#4A4A4A`)
+- Pink/strawberry palettes, `BELLE_BEAR_AVATAR`, Belle-specific Lucide icon sets
+- Belle copy, rituals, or branding
+
+## Shared assets in `lib/icon-svgs.ts`
+
+`BELLE_*` constants exist for reference only. Do **not** use them in components unless the user **explicitly** asks to change the **homescreen/PWA icon** — and even then, touch only:
+- `app/icon.tsx`
+- `app/apple-icon.tsx`
+- `public/icon-512.png`, `public/apple-touch-icon.png`, `public/apple-icon.png`
+
+Never change in-app UI when updating the homescreen icon.
+
+## Data isolation from rod-todos
+
+- Blob: `rod-finance-sync.json`, `rod-finance-push.json`
+- localStorage keys prefixed with `rod-finance-`
+- Do not point this app at rod-todos blob paths or share Vercel project without intent
+
+## Scope discipline
+
+- One task = one focused diff. Do not bundle unrelated file changes.
+- Before commit/push, verify the diff contains only what the user asked for.
